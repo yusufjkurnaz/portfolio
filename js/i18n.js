@@ -27,4 +27,5 @@ function setLanguage(lang) {
         }
     });
     document.documentElement.lang = lang;
+    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
 }

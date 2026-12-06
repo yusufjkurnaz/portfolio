@@ -1,25 +1,36 @@
 :root {
-    --bg-color: #f8f9fa;
-    --surface-color: #ffffff;
-    --text-main: #1a1a1a;
-    --text-muted: #6c757d;
-    --primary-color: #2563eb;
-    --primary-hover: #1d4ed8;
-    --btn-primary-text: #ffffff;
-    --border-color: #e5e7eb;
-    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --bg-color: #F3F5FB;
+    --surface-color: #FFFFFF;
+    --text-main: #0F1630;
+    --text-muted: #56607D;
+    --primary-color: #FFC91F;
+    --primary-hover: #F5B800;
+    --primary-ink: #8A5E00; /* yellow is unreadable as text on white; this is the text version */
+    --btn-primary-text: #0F1630;
+    --border-color: #DDE2EE;
+    --card-shadow: 0 24px 48px -28px rgba(15, 22, 48, 0.35);
+    --wave-a: #FFC91F;
+    --wave-b: #FF6B4A;
+    --wave-c: #2BB8E6;
+    --wall: #E1E6F2;
     --transition-speed: 0.3s ease;
-    --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --font-main: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 [data-theme="dark"] {
-    --bg-color: #0a0a0a;
-    --surface-color: #141414;
-    --text-main: #ffffff;
-    --text-muted: #a1a1aa;
-    --primary-color: #facc15;
-    --primary-hover: #eab308;
-    --btn-primary-text: #0a0a0a;
-    --border-color: #27272a;
-    --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.95), 0 0 20px -2px rgba(250, 204, 21, 0.12);
+    --bg-color: #0F1630;
+    --surface-color: #161F40;
+    --text-main: #EEF1F8;
+    --text-muted: #9AA3BF;
+    --primary-color: #FFD23F;
+    --primary-hover: #FFC21A;
+    --primary-ink: #FFD23F;
+    --btn-primary-text: #0F1630;
+    --border-color: #27325C;
+    --card-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.75);
+    --wave-a: #FFD23F;
+    --wave-b: #FF6B4A;
+    --wave-c: #3DDCFF;
+    --wall: #19234A;
 }

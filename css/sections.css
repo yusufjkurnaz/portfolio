@@ -1,64 +1,135 @@
-section {
-    padding: 4rem 0;
+section[id] {
+    scroll-margin-top: 4.5rem;
 }
 
-.tab-content {
-    display: none;
-    opacity: 0;
+.section {
+    padding-block: 6rem 2rem;
 }
 
-.tab-content.active {
-    display: block;
-    animation: fadeInTab 0.35s ease forwards;
+.section-title {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin-bottom: 2.75rem;
 }
 
-#hero.active {
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    min-height: calc(100svh - 4.5rem);
     display: flex;
     align-items: center;
-    min-height: 75vh;
+    overflow: hidden;
+    isolation: isolate;
 }
 
-@keyframes fadeInTab {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+#hero-grid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Grid fades out behind the text so the headline stays readable */
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.22) 45%, #000 80%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.22) 45%, #000 80%);
 }
 
-.hero-content h1 {
-    font-size: 3.5rem;
+.hero-content {
+    width: 100%;
+    padding-block: 4rem;
+}
+
+.hero-title {
+    font-size: clamp(2.9rem, 8.5vw, 6.75rem);
     font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.05rem;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin: 1.5rem 0 1.75rem;
+    max-width: 13ch;
 }
 
-.hero-content p {
-    font-size: 1.25rem;
+.hero-title .word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.hero-title .char {
+    display: inline-block;
+    font-variation-settings: "wght" 800;
+    transition: font-variation-settings 0.35s var(--ease-out);
+}
+
+.hero-lead {
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
     color: var(--text-muted);
-    max-width: 650px;
+    max-width: 52ch;
     margin-bottom: 2.25rem;
 }
 
-#projects h2, #contact h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 2.5rem;
+.hero-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
 }
 
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+.hint-cell {
+    flex-shrink: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+    background-color: var(--wave-b);
 }
 
+/* ---------- Tech marquee ---------- */
+.marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--border-color);
+    padding-block: 1.75rem;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+}
+
+.marquee-list {
+    display: flex;
+    align-items: center;
+}
+
+.marquee-list li {
+    display: flex;
+    align-items: center;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* Square separator between items, same shape as the grid cells */
+.marquee-list li::after {
+    content: '';
+    width: 0.25em;
+    height: 0.25em;
+    margin-inline: 0.6em;
+    border-radius: 0.05em;
+    background-color: var(--primary-color);
+}
+
+.marquee-list li:nth-child(even) {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text-muted);
+}
+
+/* ---------- Contact ---------- */
 .contact-container {
     display: grid;
-    grid-template-columns: 1fr 1.5fr;
+    grid-template-columns: 1fr 1.4fr;
     gap: 4rem;
 }
 
@@ -68,31 +139,118 @@ section {
     gap: 1.5rem;
 }
 
-.social-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.social-links a {
-    color: var(--primary-color);
-    font-weight: 600;
+.contact-info > p {
+    color: var(--text-muted);
+    max-width: 45ch;
 }
 
 .footer-tip {
     font-size: 0.75rem;
-    color: var(--text-muted);
     opacity: 0.75;
     margin-bottom: 0.6rem;
 }
 
-@media (max-width: 768px) {
-    .navbar {
-        flex-direction: column;
-        gap: 1rem;
+/* ---------- Motion (only when the visitor allows it; class set in <head>) ---------- */
+.motion .hero-title .char {
+    animation: char-in 0.9s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 32ms + 0.2s);
+}
+
+.motion .hero-content > :not(.hero-title) {
+    animation: fade-up 0.8s var(--ease-out) both;
+}
+
+.motion .hero-lead { animation-delay: 0.9s; }
+.motion .hero-actions { animation-delay: 1.05s; }
+.motion .hero-hint { animation-delay: 1.2s; }
+
+.motion .hint-cell {
+    animation: blink 1.2s steps(2, jump-none) infinite;
+}
+
+.motion .marquee-track {
+    animation: marquee 32s linear infinite;
+}
+
+.motion .marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.motion [data-reveal] {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.9s ease, transform 0.9s var(--ease-out);
+    transition-delay: var(--d, 0s);
+}
+
+.motion [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes char-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.55em) rotate(12deg);
+        filter: blur(8px);
     }
-    .hero-content h1 {
-        font-size: 2.5rem;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+
+@keyframes blink {
+    50% { opacity: 0.2; }
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+
+/* Theme switch: new theme grows as a circle from the toggle (see theme.js) */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-list[aria-hidden="true"] {
+        display: none;
+    }
+    .marquee-track,
+    .marquee-list {
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Logo + controls on one row, links below: saves vertical space */
+    .navbar {
+        flex-wrap: wrap;
+        row-gap: 0.75rem;
+        padding: 0.75rem 5%;
+    }
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+    section[id] {
+        scroll-margin-top: 7rem;
+    }
+    .hero {
+        min-height: calc(100svh - 7rem);
+    }
+    .section {
+        padding-block: 4rem 1rem;
     }
     .contact-container {
         grid-template-columns: 1fr;

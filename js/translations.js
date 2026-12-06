@@ -4,9 +4,12 @@ export const translations = {
         nav_projects: "Projeler",
         nav_contact: "İletişim",
         status_tag: "STATÜ: Bilgisayar Mühendisliği Öğrencisi   |   ODAK: Algoritma Mantığı & Web",
-        hero_title: "Merhaba, Ben Yusuf Kurnaz",
+        hero_title: "Merhaba, ben Yusuf Kurnaz",
         hero_description: "Bilgisayar Mühendisliği öğrencisiyim. C, Python ve JavaScript dilleriyle çalışıyor; özellikle algoritma mantığı ve web programlama üzerine temelimi sağlamlaştırıyorum.",
         hero_cta: "İletişime Geç",
+        hero_cta_projects: "Projelerimi gör",
+        hero_hint: "Izgaraya tıkla: BFS algoritması tıkladığın hücreden yayılır ve duvarların etrafından dolaşır.",
+        stack_title: "Kullandığım teknolojiler",
         hero_cv: "CV İndir (.PDF)",
         projects_title: "Projelerim",
         project_wc_title: "World Cup 2026 Simulator",
@@ -28,7 +31,10 @@ export const translations = {
         form_email: "E-posta",
         form_message: "Mesaj",
         form_submit: "Gönder",
-        footer_tip: "İpucu: Gezinmek için [1] [2] [3] tuşlarını, tema değiştirmek için [T] tuşunu kullanabilirsiniz."
+        form_success_title: "Mesajınız Alındı!",
+        form_success_text: "İletişime geçtiğiniz için teşekkürler. En kısa sürede dönüş yapacağım.",
+        form_error: "Bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
+        footer_tip: "İpucu: [1] [2] [3] tuşlarıyla bölümlere atla, [T] ile temayı değiştir."
     },
     en: {
         nav_home: "Home",
@@ -38,6 +44,9 @@ export const translations = {
         hero_title: "Hello, I'm Yusuf Kurnaz",
         hero_description: "I am a Computer Engineering student working with C, Python, and JavaScript, currently strengthening my core foundations in algorithms and web programming.",
         hero_cta: "Get in Touch",
+        hero_cta_projects: "See my projects",
+        hero_hint: "Click the grid: a BFS wave spreads from that cell and flows around the walls.",
+        stack_title: "Technologies I use",
         hero_cv: "Download CV (.PDF)",
         projects_title: "My Projects",
         project_wc_title: "World Cup 2026 Simulator",
@@ -59,7 +68,10 @@ export const translations = {
         form_email: "Email",
         form_message: "Message",
         form_submit: "Send",
-        footer_tip: "Tip: Press [1] [2] [3] to navigate tabs, or [T] to quickly toggle theme."
+        form_success_title: "Message Received!",
+        form_success_text: "Thanks for reaching out. I'll get back to you as soon as possible.",
+        form_error: "Something went wrong. Please try again later.",
+        footer_tip: "Tip: press [1] [2] [3] to jump between sections, [T] to switch theme."
     },
     de: {
         nav_home: "Startseite",
@@ -69,6 +81,9 @@ export const translations = {
         hero_title: "Hallo, ich bin Yusuf Kurnaz",
         hero_description: "Ich bin Informatikstudent und arbeite mit C, Python und JavaScript. Derzeit festige ich meine Fundamente in Algorithmen und Webprogrammierung.",
         hero_cta: "Kontaktieren Sie mich",
+        hero_cta_projects: "Meine Projekte ansehen",
+        hero_hint: "Klicke ins Raster: Eine BFS-Welle breitet sich von dieser Zelle aus und umfließt die Wände.",
+        stack_title: "Technologien, die ich nutze",
         hero_cv: "Lebenslauf (.PDF)",
         projects_title: "Meine Projekte",
         project_wc_title: "World Cup 2026 Simulator",
@@ -90,6 +105,9 @@ export const translations = {
         form_email: "E-Mail",
         form_message: "Nachricht",
         form_submit: "Senden",
-        footer_tip: "Tipp: [1] [2] [3] zur Navigation, [T] für schnelles Design-Umschalten."
+        form_success_title: "Nachricht erhalten!",
+        form_success_text: "Danke für Ihre Nachricht. Ich melde mich so schnell wie möglich.",
+        form_error: "Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.",
+        footer_tip: "Tipp: [1] [2] [3] springen zu den Abschnitten, [T] wechselt das Design."
     }
 };

@@ -3,12 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+    <meta name="description" content="Yusuf Kurnaz — Bilgisayar Mühendisliği öğrencisi. C, Python ve JavaScript ile algoritma ve web projeleri; World Cup 2026 Simulator.">
+    <meta name="author" content="Yusuf Kurnaz">
+    <meta name="theme-color" content="#0F1630">
+    <link rel="canonical" href="https://jkurnaz.com/">
+
     <meta property="og:title" content="Yusuf Kurnaz | Portfolio & Indie Projects">
     <meta property="og:description" content="Bilgisayar Mühendisliği öğrencisi. 1.248 gerçek oyuncu verisi barındıran World Cup 2026 Simülasyon oyunumu ve projelerimi inceleyin.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://jkurnaz.com">
+    <meta property="og:url" content="https://jkurnaz.com/">
     <meta property="og:image" content="https://jkurnaz.com/assets/img/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Yusuf Kurnaz",
+        "url": "https://jkurnaz.com/",
+        "jobTitle": "Computer Engineering Student",
+        "sameAs": [
+            "https://github.com/yusufjkurnaz",
+            "https://www.linkedin.com/in/yusuf-kurnaz-06570b394/",
+            "https://www.instagram.com/yusufjkurnaz"
+        ]
+    }
+    </script>
 
     <title>jkurnaz.com | Yusuf Kurnaz</title>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -17,8 +40,16 @@
         if (localStorage.getItem('theme') === 'light') {
             document.documentElement.removeAttribute('data-theme');
         }
+        // Set before first paint so animated elements never flash
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('motion');
+        }
     </script>
-    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/layout.css">
@@ -26,17 +57,19 @@
     <link rel="stylesheet" href="css/sections.css">
 </head>
 <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
     <header class="navbar">
         <div class="logo">
-            <a href="#hero" class="nav-link" data-tab="hero">jkurnaz.com</a>
+            <a href="#hero"><span class="logo-mark" aria-hidden="true"></span>jkurnaz.com</a>
         </div>
         <nav class="nav-links">
-            <a href="#hero" class="nav-link active" data-tab="hero" data-i18n="nav_home">Ana Sayfa</a>
-            <a href="#projects" class="nav-link" data-tab="projects" data-i18n="nav_projects">Projeler</a>
-            <a href="#contact" class="nav-link" data-tab="contact" data-i18n="nav_contact">İletişim</a>
+            <a href="#hero" class="active" data-i18n="nav_home">Ana Sayfa</a>
+            <a href="#projects" data-i18n="nav_projects">Projeler</a>
+            <a href="#contact" data-i18n="nav_contact">İletişim</a>
         </nav>
         <div class="nav-controls">
-            <select id="lang-select">
+            <select id="lang-select" aria-label="Dil / Language">
                 <option value="tr">TR</option>
                 <option value="en">EN</option>
                 <option value="de">DE</option>
@@ -49,77 +82,97 @@
     </header>
 
     <main>
-        <section id="hero" class="tab-content active">
-            <div class="hero-content">
+        <section id="hero" class="hero">
+            <canvas id="hero-grid" aria-hidden="true"></canvas>
+            <div class="container hero-content">
                 <div class="status-badge">
                     <span class="pulse-dot"></span>
                     <span data-i18n="status_tag">STATÜ: Bilgisayar Mühendisliği Öğrencisi   |   ODAK: Algoritma Mantığı & Web</span>
                 </div>
-                
-                <h1 data-i18n="hero_title">Merhaba, Ben Yusuf Kurnaz</h1>
-                <p data-i18n="hero_description">Bilgisayar Mühendisliği öğrencisiyim. C, Python ve JavaScript dilleriyle çalışıyor; özellikle algoritma mantığı ve web programlama üzerine temelimi sağlamlaştırıyorum.</p>
-                
+
+                <h1 class="hero-title" data-i18n="hero_title">Merhaba, ben Yusuf Kurnaz</h1>
+                <p class="hero-lead" data-i18n="hero_description">Bilgisayar Mühendisliği öğrencisiyim. C, Python ve JavaScript dilleriyle çalışıyor; özellikle algoritma mantığı ve web programlama üzerine temelimi sağlamlaştırıyorum.</p>
+
                 <div class="hero-actions">
-                    <a href="#contact" class="btn btn-primary nav-link" data-tab="contact" data-i18n="hero_cta">İletişime Geç</a>
+                    <a href="#projects" class="btn btn-primary magnetic" data-i18n="hero_cta_projects">Projelerimi gör</a>
+                    <a href="#contact" class="btn btn-secondary magnetic" data-i18n="hero_cta">İletişime Geç</a>
                 </div>
+
+                <p class="hero-hint"><span class="hint-cell" aria-hidden="true"></span><span data-i18n="hero_hint">Izgaraya tıkla: BFS algoritması tıkladığın hücreden yayılır ve duvarların etrafından dolaşır.</span></p>
             </div>
         </section>
 
-        <section id="projects" class="tab-content">
-            <h2 data-i18n="projects_title">Projelerim</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3 data-i18n="project_wc_title">World Cup 2026 Simulator</h3>
-                    <p data-i18n="project_wc_desc">48 takım ve 1.248 gerçek oyuncu verisini tarayıcı üzerinde işleyen, kalıcı hafızalı kapsamlı bir spor simülasyon web oyunu.</p>
-                    
-                    <ul class="project-features">
-                        <li data-i18n="project_wc_f1">3 Bağımsız Oyun Modu: Anlık sonuç veren Hızlı Simüle, kadro & taktik dizilimli Taktik Modu ve Özel Grup Kurgulayıcı.</li>
-                        <li data-i18n="project_wc_f2">1.248 Gerçek Oyuncu Verisi: 48 ülkenin eksiksiz kadrosu; her oyuncuya özel 8 farklı mevki (KL, SĞB, SLB...) ve Genel Güç (OVR) motoru.</li>
-                        <li data-i18n="project_wc_f3">Dinamik Maç Analitiği: Karşılaşma esnasında arka planda hesaplanan topla oynama yüzdeleri, anlık gol ve asist takibi.</li>
-                        <li data-i18n="project_wc_f4">Turnuva Ekosistemi & Ödüller: Turnuva sonu Gol Kralı, Asist Kralı gibi bireysel ödülleri tayin eden istatistik motoru ve haber akışı.</li>
-                        <li data-i18n="project_wc_f5">Kalıcı State Yönetimi: LocalStorage mimarisi sayesinde tarayıcı kapatılsa dahi silinmeyen kariyer, fikstür ve grup hafızası.</li>
-                        <li data-i18n="project_wc_f6">Kurallara Duyarlı Fikstür: Resmi Dünya Kupası regülasyonlarına tam uyumlu çalışan grup ve çapraz eşleşme algoritmaları.</li>
-                    </ul>
-
-                    <div class="project-numbers-grid">
-                        <div class="num-box">
-                            <strong>48</strong>
-                            <span data-i18n="stat_teams_lbl">Milli Takım</span>
-                        </div>
-                        <div class="num-box">
-                            <strong>1.248</strong>
-                            <span data-i18n="stat_players_lbl">Oyuncu Verisi</span>
-                        </div>
-                        <div class="num-box">
-                            <strong>8</strong>
-                            <span data-i18n="stat_ovr_lbl">Mevki & OVR Motoru</span>
-                        </div>
-                        <div class="num-box">
-                            <strong>%100</strong>
-                            <span data-i18n="stat_client_lbl">Client-Side</span>
-                        </div>
-                    </div>
-
-                    <div class="project-tags">
-                        <span>JavaScript</span>
-                        <span>LocalStorage</span>
-                        <span>Algorithms</span>
-                        <span>DOM API</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://wc26simulator.jkurnaz.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="project_view_live">Canlı Önizleme</a>
-                        <a href="https://github.com/yusufjkurnaz" target="_blank" rel="noopener noreferrer" class="btn btn-icon">GitHub</a>
-                    </div>
-                </div>
+        <section class="marquee" aria-labelledby="stack-title">
+            <h2 id="stack-title" class="visually-hidden" data-i18n="stack_title">Kullandığım teknolojiler</h2>
+            <div class="marquee-track">
+                <ul class="marquee-list">
+                    <li>C</li><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Git</li><li>LocalStorage</li><li>DOM API</li>
+                </ul>
+                <ul class="marquee-list" aria-hidden="true">
+                    <li>C</li><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Git</li><li>LocalStorage</li><li>DOM API</li>
+                </ul>
             </div>
         </section>
 
-        <section id="contact" class="tab-content">
-            <h2 data-i18n="contact_title">İletişim</h2>
+        <section id="projects" class="container section">
+            <h2 class="section-title" data-reveal data-i18n="projects_title">Projelerim</h2>
+            <div data-reveal style="--d: .1s">
+                <article class="project-card tilt">
+                    <div class="project-main">
+                        <h3 data-i18n="project_wc_title">World Cup 2026 Simulator</h3>
+                        <p class="project-desc" data-i18n="project_wc_desc">48 takım ve 1.248 gerçek oyuncu verisini tarayıcı üzerinde işleyen, kalıcı hafızalı kapsamlı bir spor simülasyon web oyunu.</p>
+
+                        <ul class="project-features">
+                            <li data-i18n="project_wc_f1">3 Bağımsız Oyun Modu: Anlık sonuç veren Hızlı Simüle, kadro & taktik dizilimli Taktik Modu ve Özel Grup Kurgulayıcı.</li>
+                            <li data-i18n="project_wc_f2">1.248 Gerçek Oyuncu Verisi: 48 ülkenin eksiksiz kadrosu; her oyuncuya özel 8 farklı mevki (KL, SĞB, SLB...) ve Genel Güç (OVR) motoru.</li>
+                            <li data-i18n="project_wc_f3">Dinamik Maç Analitiği: Karşılaşma esnasında arka planda hesaplanan topla oynama yüzdeleri, anlık gol ve asist takibi.</li>
+                            <li data-i18n="project_wc_f4">Turnuva Ekosistemi & Ödüller: Turnuva sonu Gol Kralı, Asist Kralı gibi bireysel ödülleri tayin eden istatistik motoru ve haber akışı.</li>
+                            <li data-i18n="project_wc_f5">Kalıcı State Yönetimi: LocalStorage mimarisi sayesinde tarayıcı kapatılsa dahi silinmeyen kariyer, fikstür ve grup hafızası.</li>
+                            <li data-i18n="project_wc_f6">Kurallara Duyarlı Fikstür: Resmi Dünya Kupası regülasyonlarına tam uyumlu çalışan grup ve çapraz eşleşme algoritmaları.</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-side">
+                        <div class="project-numbers-grid">
+                            <div class="num-box">
+                                <strong data-count="48">48</strong>
+                                <span data-i18n="stat_teams_lbl">Milli Takım</span>
+                            </div>
+                            <div class="num-box">
+                                <strong data-count="1248">1.248</strong>
+                                <span data-i18n="stat_players_lbl">Oyuncu Verisi</span>
+                            </div>
+                            <div class="num-box">
+                                <strong data-count="8">8</strong>
+                                <span data-i18n="stat_ovr_lbl">Mevki & OVR Motoru</span>
+                            </div>
+                            <div class="num-box">
+                                <strong data-count="100" data-format="percent">%100</strong>
+                                <span data-i18n="stat_client_lbl">Client-Side</span>
+                            </div>
+                        </div>
+
+                        <div class="project-tags">
+                            <span>JavaScript</span>
+                            <span>LocalStorage</span>
+                            <span>Algorithms</span>
+                            <span>DOM API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://wc26simulator.jkurnaz.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic" data-i18n="project_view_live">Canlı Önizleme</a>
+                            <a href="https://github.com/yusufjkurnaz/WorldCup26Simulator" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="container section">
+            <h2 class="section-title" data-reveal data-i18n="contact_title">İletişim</h2>
             <div class="contact-container">
-                <div class="contact-info">
+                <div class="contact-info" data-reveal style="--d: .1s">
                     <p data-i18n="contact_subtitle">Projelerim hakkında konuşmak, tavsiye vermek veya staj/iş fırsatları için aşağıdaki kanallardan bana ulaşabilirsiniz.</p>
-                    
+
                     <div class="social-cards-wrapper">
                         <a href="https://github.com/yusufjkurnaz" target="_blank" rel="noopener noreferrer" class="social-card">
                             <span class="social-platform">GitHub</span>
@@ -134,21 +187,23 @@
                             <span class="social-username">@yusufjkurnaz</span>
                         </a>
                     </div>
-
                 </div>
-                <form action="https://formspree.io/f/xrewpowp" method="POST" id="contact-form">
+                <form action="https://formspree.io/f/xrewpowp" method="POST" id="contact-form" data-reveal style="--d: .2s">
                     <div class="form-group">
                         <label for="name" data-i18n="form_name">İsim</label>
-                        <input type="text" id="name" name="name" required>
+                        <input type="text" id="name" name="name" autocomplete="name" required>
                     </div>
                     <div class="form-group">
                         <label for="email" data-i18n="form_email">E-posta</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
                     </div>
                     <div class="form-group">
                         <label for="message" data-i18n="form_message">Mesaj</label>
                         <textarea id="message" name="message" rows="5" required></textarea>
                     </div>
+                    <!-- honeypot: Formspree drops submissions that fill this -->
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+                    <p class="form-error" role="alert" hidden></p>
                     <button type="submit" class="btn btn-submit" data-i18n="form_submit">Gönder</button>
                 </form>
             </div>
@@ -156,7 +211,7 @@
     </main>
 
     <footer>
-        <p class="footer-tip" data-i18n="footer_tip">İpucu: Gezinmek için [1] [2] [3] tuşlarını, tema değiştirmek için [T] tuşunu kullanabilirsiniz.</p>
+        <p class="footer-tip" data-i18n="footer_tip">İpucu: [1] [2] [3] tuşlarıyla bölümlere atla, [T] ile temayı değiştir.</p>
         <p>&copy; 2026 jkurnaz.com. All rights reserved.</p>
     </footer>
 
